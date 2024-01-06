@@ -12,3 +12,11 @@ go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
+
+# Get the example code
+
+```bash
+git clone -b v1.60.1 --depth 1 https://github.com/grpc/grpc-go
+```
+
+- `--depth` creates a shallow clone with a history truncated to the specified number of commits, implies --single-branch
