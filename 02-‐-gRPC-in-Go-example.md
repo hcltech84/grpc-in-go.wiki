@@ -20,3 +20,11 @@ git clone -b v1.60.1 --depth 1 https://github.com/grpc/grpc-go
 ```
 
 - `--depth` creates a shallow clone with a history truncated to the specified number of commits, implies --single-branch
+
+# Run the example
+
+```bash
+cd grpc-go/examples/helloworld
+go run greeter_server/main.go
+go run greeter_client/main.go
+```
