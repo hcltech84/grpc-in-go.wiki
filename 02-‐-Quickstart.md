@@ -31,7 +31,7 @@ go run greeter_client/main.go
 
 # Update gRPC service
 
-A gRPC service `Greeter` is defined using protocol buffers as follows:
+A gRPC service `Greeter` is defined using protocol buffers in `helloworld/helloworld.proto`:
 
 ```
 // The greeting service definition
