@@ -110,6 +110,6 @@ log.Printf("Greeting: %s", r.GetMessage())
 ## Run
 
 ```bash
-go run greeter_server/main.go
-go run greeter_client/main.go --name=Alice
+go run greeter_server/main.go -port 50052
+go run greeter_client/main.go -addr "localhost:50052" -name Alice
 ```
