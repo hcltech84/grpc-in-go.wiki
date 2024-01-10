@@ -1,6 +1,4 @@
-# Create a .proto file, aka. protocol definition
-
-`helloworld.proto`
+# Create helloworld.proto file
 
 ```txt
 option go_package = "google.golang.org/grpc/examples/helloworld/helloworld";
