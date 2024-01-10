@@ -21,6 +21,8 @@ protoc \
   helloworld/helloworld.proto
 ```
 
+- Flags specific to the `protoc-gen-go` plugin are provided by a `--go_opt` flag.
+- Flags specific to the `protoc-gen-go-grpc` plugin are provided by a `--go-grpc_opt` flag.
 - `paths=source_relative` the output files (`pb.go` and `pb.grpc.go`) are placed in the same directory as the input file (`.proto`)
 
 Reference:
