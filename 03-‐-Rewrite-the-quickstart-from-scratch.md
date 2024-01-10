@@ -5,8 +5,8 @@ option go_package = "google.golang.org/grpc/examples/helloworld/helloworld";
 package helloworld;
 ```
 
-- `go_package` option defines the import path of the package which will contain all the generated code for this file. The Go package name will be the last path component of the import path, in this case, `helloworld`.
-- The `package` specifier is optional but is strongly recommended.
+- `go_package` option defines the import path of the Go package.
+- The `package` specifier is optional but is strongly recommended. The Go package name will be the last path component of the import path, in this case, `helloworld`.
 
 # Generate gRPC code
 
