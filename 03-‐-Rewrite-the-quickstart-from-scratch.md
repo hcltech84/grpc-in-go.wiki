@@ -1,4 +1,4 @@
-# Create helloworld.proto file
+# Create helloworld.proto
 
 ```txt
 option go_package = "google.golang.org/grpc/examples/helloworld/helloworld";
