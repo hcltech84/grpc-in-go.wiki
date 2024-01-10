@@ -13,10 +13,15 @@ package helloworld;
 # Generate gRPC code
 
 ```bash
-protoc --go_out=. --go_opt=paths=source_relative \
-    --go-grpc_out=. --go-grpc_opt=paths=source_relative \
-    helloworld/helloworld.proto
+protoc \
+  --go_out=. \
+  --go_opt=paths=source_relative \
+  --go-grpc_out=. \
+  --go-grpc_opt=paths=source_relative \
+  helloworld/helloworld.proto
 ```
+
+- `paths=source_relative` the output files (`pb.go` and `pb.grpc.go`) are placed in the same directory as the input file (`.proto`)
 
 Reference:
 
