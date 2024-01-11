@@ -17,7 +17,7 @@ go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
-# Create helloworld.proto
+# Create a .proto file
 
 ```txt
 option go_package = "google.golang.org/grpc/examples/helloworld/helloworld";
