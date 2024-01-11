@@ -7,9 +7,13 @@ brew install go
 brew install protobuf
 protoc --version
 
-# Protocol buffer requires the `protoc-gen-go` plugin to generate Go code (`.pb.go` file)
+# Protocol buffer requires the `protoc-gen-go` plugin to generate `.pb.go` file
 go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28
+
+# Protocol buffer requires the `protoc-gen-go-grpc` plugin to generate `grpc.pb.go` file
 go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
+
+# Plugins are binaries installed in $GOBIN directory (`$GOPATH/bin`)
 export PATH="$PATH:$(go env GOPATH)/bin"
 ```
 
