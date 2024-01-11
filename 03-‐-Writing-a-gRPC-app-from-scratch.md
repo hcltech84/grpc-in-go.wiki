@@ -64,7 +64,7 @@ Reference:
 - <https://grpc.io/docs/languages/go/quickstart/>
 - <https://protobuf.dev/reference/go/go-generated/>
 
-# Server code for Greeter service
+# Implement a server for Greeter service
 
 Open `go.mod`, add the following code to the end of the file:
 
