@@ -108,11 +108,11 @@ func (s *server) SayHello(ctx context.Context, in *pb.HelloRequest) (*pb.HelloRe
 
 - Check out `helloworld_grpc.pb.go` for the declaration of `GreeterServer` interface
 
-Start the server
+Listen & serve:
 
 ```go
 var (
-	port = flag.Int("port", 50052, "The server port")
+	port = flag.Int("port", 50051, "The server port")
 )
 
 func main() {
@@ -130,7 +130,15 @@ func main() {
 }
 ```
 
+Start the server on default port 50051
+
 ```bash
 cd ..
+go run greeter_server/main.go
+```
+
+(Optional) To start the server on another port
+
+```bash
 go run greeter_server/main.go -port 50052
 ```
