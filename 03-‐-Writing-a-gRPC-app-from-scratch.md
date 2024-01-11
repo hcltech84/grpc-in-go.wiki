@@ -64,13 +64,7 @@ Reference:
 - <https://grpc.io/docs/languages/go/quickstart/>
 - <https://protobuf.dev/reference/go/go-generated/>
 
-# Implement a server for Greeter service
-
-```bash
-cd helloworld
-mkdir greeter_server
-touch greeter_server/main.go
-```
+# Server code for Greeter service
 
 Open `go.mod`, add the following code to the end of the file:
 
@@ -81,9 +75,15 @@ replace google.golang.org/grpc/examples => ./
 Add modules:
 
 ```bash
-cd ../
 go mod tidy
+```
+
+Create `greeter_server/main.go`
+
+```bash
 cd helloworld
+mkdir greeter_server
+touch greeter_server/main.go
 ```
 
 Open `greeter_server/main.go`, import the generated gRPC code:
