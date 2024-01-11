@@ -1,3 +1,18 @@
+# Install prerequesite
+
+```bash
+brew install go
+
+# Install protocol buffers compiler v3+
+brew install protobuf
+protoc --version
+
+# Protocol buffer requires the `protoc-gen-go` plugin to generate Go code (`.pb.go` file)
+go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.28
+go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.2
+export PATH="$PATH:$(go env GOPATH)/bin"
+```
+
 # Create helloworld.proto
 
 ```txt
