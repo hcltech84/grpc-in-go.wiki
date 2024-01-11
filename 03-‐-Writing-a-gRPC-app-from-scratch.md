@@ -63,3 +63,74 @@ Reference:
 
 - <https://grpc.io/docs/languages/go/quickstart/>
 - <https://protobuf.dev/reference/go/go-generated/>
+
+# Implement a server for Greeter service
+
+```bash
+cd helloworld
+mkdir greeter_server
+touch greeter_server/main.go
+```
+
+Open `go.mod`, add the following code to the end of the file:
+
+```txt title="go.mod"
+replace google.golang.org/grpc/examples => ./
+```
+
+Add modules:
+
+```bash
+cd ../
+go mod tidy
+cd helloworld
+```
+
+Open `greeter_server/main.go`, import the generated gRPC code:
+
+```go title="greeter_server/main.go"
+import (
+	pb "google.golang.org/grpc/examples/helloworld/helloworld"
+)
+```
+
+Implements the `GreeterServer` interface:
+
+```go
+type server struct {
+	pb.UnimplementedGreeterServer
+}
+
+func (s *server) SayHello(ctx context.Context, in *pb.HelloRequest) (*pb.HelloReply, error) {
+	return &pb.HelloReply{Message: "Hello, " + in.GetName()}, nil
+}
+```
+
+- Check out `helloworld_grpc.pb.go` for the declaration of `GreeterServer` interface
+
+Start the server
+
+```go
+var (
+	port = flag.Int("port", 50052, "The server port")
+)
+
+func main() {
+	flag.Parse()
+	lis, err := net.Listen("tcp", fmt.Sprintf(":%d", *port))
+	if err != nil {
+		log.Fatalf("Failed to listen: %v", err)
+	}
+	s := grpc.NewServer()
+	pb.RegisterGreeterServer(s, &server{})
+	if err := s.Serve(lis); err != nil {
+		log.Fatalf("Failed to serve: %v", err)
+	}
+	log.Printf("Server is listening at: %v", lis.Addr())
+}
+```
+
+```bash
+cd ..
+go run greeter_server/main.go -port 50052
+```
