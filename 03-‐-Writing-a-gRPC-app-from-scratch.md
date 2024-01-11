@@ -19,9 +19,26 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 
 # Create a .proto file
 
+`helloworld/helloworld.proto`
+
 ```txt
+syntax = "proto3";
+
 option go_package = "google.golang.org/grpc/examples/helloworld/helloworld";
+
 package helloworld;
+
+service Greeter {
+  rpc SayHello(HelloRequest) returns (HelloReply) {}
+}
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloReply {
+  string message = 1;
+}
 ```
 
 - `go_package` option defines the import path of the Go package.
